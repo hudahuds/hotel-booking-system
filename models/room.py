@@ -23,3 +23,19 @@ class Room:
         """Afficher les détails de la chambre"""
         status = "Réservée" if self.is_booked else "Disponible"
         return f"Chambre {self.room_number} ({self.room_type}) - {self.price}$ - {status}"
+
+import psycopg2
+
+try:
+    conn = psycopg2.connect(
+        dbname="hotel_reservation",
+        user="postgres",
+        password="TON_MOT_DE_PASSE",
+        host="localhost",
+        port="5432"
+    )
+    print("Connexion réussie !")
+except Exception as e:
+    print("Erreur :", e)
+
+python test_db.py
